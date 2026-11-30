@@ -1,7 +1,7 @@
-// Headless tests for main.html: runs the REAL game script with a fake DOM / canvas / localStorage.
-//   node tests/web_tests.js main.html
+// Headless tests for index.html: runs the REAL game script with a fake DOM / canvas / localStorage.
+//   node tests/web_tests.js index.html
 const { runInGame } = require('./web_env.js');
-const htmlPath = process.argv[2] || 'main.html';
+const htmlPath = process.argv[2] || 'index.html';
 
 const tests = String.raw`
 ;(function(){

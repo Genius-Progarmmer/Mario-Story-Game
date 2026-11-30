@@ -1,5 +1,5 @@
-// Fake browser (DOM, canvas, localStorage) so the REAL game script of main.html can run in Node.
-//   const { runInGame } = require('./web_env.js');  runInGame('main.html', code => ...)
+// Fake browser (DOM, canvas, localStorage) so the REAL game script of index.html can run in Node.
+//   const { runInGame } = require('./web_env.js');  runInGame('index.html', code => ...)
 const fs = require('fs'), vm = require('vm');
 
 function runInGame(htmlPath, makeTestCode) {
@@ -23,6 +23,6 @@ function runInGame(htmlPath, makeTestCode) {
   };
 
   vm.createContext(sandbox);
-  vm.runInContext(script + makeTestCode, sandbox, { filename: 'main.html' });
+  vm.runInContext(script + makeTestCode, sandbox, { filename: 'index.html' });
 }
 module.exports = { runInGame };

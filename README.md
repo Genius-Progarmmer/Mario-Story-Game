@@ -23,7 +23,7 @@ python mario_game/main.py
 Your progress is saved in a `saves/` folder, created in the folder you start the game from.
 Start the game from the same folder each time if you want "Continue" to find your save.
 
-There is also `main.html`, a separate version of the game that runs in a browser: just open the
+There is also `index.html`, a separate version of the game that runs in a browser: just open the
 file in your browser. It follows the same rules as the Python version (3 lives, a full set of lives on
 every level, boss hurt by a stomp or a punch). Keyboard: arrows/`A` `D` to walk, `Space` to jump,
 `Z` to punch, `T` to switch hero, `Esc` to pause. On a phone or tablet the side panels are hidden and
@@ -50,7 +50,7 @@ A password-protected mode to jump to **any level 1-50** and look for bugs. It ex
 
 1. Copy `.env.example` to `.env` and set `DEBUG_PASSWORD=...` (`.env` is in `.gitignore`: it is never committed).
 2. **Python:** nothing else. **Web:** run `python make_env_js.py` once (and again whenever you change `.env`). It writes
-   `env.js`, which `main.html` loads (also in `.gitignore`).
+   `env.js`, which `index.html` loads (also in `.gitignore`).
 3. In the main menu a **DEBUG** button appears. Enter the password, then pick a level: arrow keys (up / down = 10), type a
    number, or click / tap a level; `Enter` starts it. Boss levels are red.
 4. While playing, **L** (or the **LEAVE LEVEL** button in the web version, or `Q` in the pause menu) goes back to the level
@@ -63,7 +63,7 @@ progress is untouched. A red *DEBUG* tag is always visible while playing.
 > who can open your page or `env.js` (a browser cannot hide it), so it is a convenience for debugging on your own computer.
 > **Never upload `env.js` to a public website.** Keep `bug.txt` (also in `.gitignore`) for your own bug notes.
 
-In `main.html` every command (jump, double jump, dash, punch, switch hero, pause...) runs **once per key press**:
+In `index.html` every command (jump, double jump, dash, punch, switch hero, pause...) runs **once per key press**:
 holding a key down does not repeat it (no double jump from a held `Space`, no dash from a held arrow, no hero
 switching storm from a held `T`). Walking and flying still follow the held keys.
 
@@ -103,7 +103,7 @@ never wipes your save by accident); `↑` / `↓` move to NEW GAME.
   1 HP); the goal stays locked until it is defeated. Watch out for its shells. **In both versions you have
   10 hearts in a boss fight** (shown as `YOUR HEARTS`): every hit by the boss or a shell takes one heart and gives
   you a second of protection, and only the last heart costs a life. After a lost life you start again with all
-  hearts. (In `main.html` the boss attacks with punches instead of shells. A boss that your last hit defeats can
+  hearts. (In `index.html` the boss attacks with punches instead of shells. A boss that your last hit defeats can
   no longer hurt you.)
 - Every 10 levels is a new chapter. Luigi and the Princess join you from level 11 (chapter 2) and Yoshi from level 21 (chapter 3).
   They are AI followers: they walk after you, jump over gaps, walls and **pipes** (they jump up, wait until they are above
@@ -118,9 +118,9 @@ python tests/scenarios.py        mario_game   # jump, dash, pipes, enemies, save
 python tests/static_levels.py    mario_game   # all 50 levels: nothing inside walls or floating, sensible platform spacing
 python tests/bot_levels.py       mario_game   # a bot can walk every level to the goal (terrain only)
 python tests/full_playthrough.py mario_game   # a bot plays all 50 levels under the real game rules
-node   tests/web_tests.js        main.html     # browser version: saves, walls, boss, mobile buttons... (needs Node.js)
-node   tests/web_bot.js          main.html     # browser version: a bot plays all 50 levels, then ONE continuous game from a single New Game (WEB_BOT_DEBUG=1 explains each death)
-node   tests/web_browser_test.js  main.html     # real Chromium with a phone emulated: layout, touches, pause, rotate (cd tests && npm install first)
+node   tests/web_tests.js        index.html     # browser version: saves, walls, boss, mobile buttons... (needs Node.js)
+node   tests/web_bot.js          index.html     # browser version: a bot plays all 50 levels, then ONE continuous game from a single New Game (WEB_BOT_DEBUG=1 explains each death)
+node   tests/web_browser_test.js  index.html     # real Chromium with a phone emulated: layout, touches, pause, rotate (cd tests && npm install first)
 bash   tests/run_all.sh                         # everything above, both versions, plus the 'put the bug back' checks
 ```
 
@@ -162,5 +162,5 @@ mario_game/
   settings.py      all game constants (Config) and colors
   utils.py         drawing helpers and the shared collision code
 tests/             the tests described above
-main.html           browser version
+index.html           browser version
 ```
