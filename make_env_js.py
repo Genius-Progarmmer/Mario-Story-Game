@@ -1,4 +1,4 @@
-"""Turns the private ".env" into "env.js", which web.html loads to know the debug password.
+"""Turns the private ".env" into "env.js", which main.html loads to know the debug password.
 
     python make_env_js.py
 
@@ -20,4 +20,4 @@ else:
     with open(target, "w", encoding="utf-8") as f:
         f.write("// Made by make_env_js.py from .env - private, in .gitignore, do not upload.\n")
         f.write("window.DEBUG_PASSWORD = " + json.dumps(password) + ";\n")
-    print("env.js written: the DEBUG button will show in web.html.")
+    print("env.js written: the DEBUG button will show in main.html.")

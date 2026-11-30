@@ -1,10 +1,10 @@
-// A bot plays EVERY level of web.html from its start to its goal (and the boss levels, and the ending),
+// A bot plays EVERY level of main.html from its start to its goal (and the boss levels, and the ending),
 // with the real game rules. A level that the bot cannot finish is reported with where it got stuck.
 // Part 1: every level on its own (saved start, several tries). Part 2: ONE continuous game, a single New Game
 // from the menu and then levels 1 to 50, the story scenes, the ending and the final menu, with lives and saves checked.
-//   node tests/web_bot.js web.html [firstLevel lastLevel]
+//   node tests/web_bot.js main.html [firstLevel lastLevel]
 const { runInGame } = require('./web_env.js');
-const htmlPath = process.argv[2] || 'web.html';
+const htmlPath = process.argv[2] || 'main.html';
 const first = +process.argv[3] || 1, last = +process.argv[4] || 50;
 const debug = process.env.WEB_BOT_DEBUG ? 'true' : 'false';   // WEB_BOT_DEBUG=1 prints the cause of every death
 

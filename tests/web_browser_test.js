@@ -1,11 +1,11 @@
-// Tests web.html in a REAL browser (Chromium) with a phone emulated: real layout, real CSS, real touches.
+// Tests main.html in a REAL browser (Chromium) with a phone emulated: real layout, real CSS, real touches.
 //   cd tests && npm install && cd ..        (once: installs puppeteer-core + a small Chromium, ~70 MB)
-//   node tests/web_browser_test.js web.html [screenshot-folder]
-// Use your own Chrome instead: CHROME_PATH="/path/to/chrome" node tests/web_browser_test.js web.html
+//   node tests/web_browser_test.js main.html [screenshot-folder]
+// Use your own Chrome instead: CHROME_PATH="/path/to/chrome" node tests/web_browser_test.js main.html
 const path = require('path'), fs = require('fs');
 const require_ = (m) => require(require.resolve(m, { paths: [__dirname, process.cwd(), ...(process.env.NODE_PATH || '').split(':').filter(Boolean)] }));
 const puppeteer = require_('puppeteer-core');
-const htmlFile = path.resolve(process.argv[2] || 'web.html');
+const htmlFile = path.resolve(process.argv[2] || 'main.html');
 const shots = process.argv[3] ? path.resolve(process.argv[3]) : null; if (shots) fs.mkdirSync(shots, { recursive: true });
 const results = [];
 const T = (name, ok, extra) => { results.push([name, !!ok]); console.log((ok ? 'PASS ' : 'FAIL ') + name + (!ok && extra !== undefined ? '  [' + extra + ']' : '')); };
@@ -24,7 +24,7 @@ async function open(browser, w, h, { touch = true } = {}) {
   await page.setViewport({ width: w, height: h, deviceScaleFactor: 2, isMobile: touch, hasTouch: touch });
   if (touch) await page.setUserAgent(PHONE_UA);
   await page.goto('file://' + htmlFile); await sleep(500);
-  // web.html may have loaded the developer's private env.js (the debug password), which adds a DEBUG button. Every test
+  // main.html may have loaded the developer's private env.js (the debug password), which adds a DEBUG button. Every test
   // starts WITHOUT it, so the results never depend on a private file that only exists on one computer. The debug tests switch it on themselves.
   await page.evaluate(`window.DEBUG_PASSWORD=undefined; showMenu();`);
   return page;

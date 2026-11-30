@@ -1,7 +1,7 @@
-"""Checks the checks: puts each HTML bug BACK into a copy of web.html and verifies that
+"""Checks the checks: puts each HTML bug BACK into a copy of main.html and verifies that
 tests/web_tests.js notices.
 
-    python tests/web_mutation_check.py web.html
+    python tests/web_mutation_check.py main.html
 
 A bug counts as caught ONLY when web_tests.js really ran to its end and a check really failed.
 A run that crashed, timed out or never printed its summary is reported as NOT RUN and fails this script
@@ -12,7 +12,7 @@ import subprocess, sys, os, re, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from mutation_common import classify, self_test
 
-SRC = sys.argv[1] if len(sys.argv) > 1 else "web.html"
+SRC = sys.argv[1] if len(sys.argv) > 1 else "main.html"
 html = open(SRC, encoding="utf-8").read()
 
 # (what the old bug was, text of the fixed code, the old buggy code)
@@ -93,9 +93,9 @@ self_test()
 # the UNCHANGED page must pass completely, otherwise "caught" would mean nothing
 code, out, timed_out = run_tests(SRC)
 if classify(code, out, timed_out) != "passed":
-    print("ABORT: the unchanged web.html does not pass tests/web_tests.js, so this check cannot tell anything.")
+    print("ABORT: the unchanged main.html does not pass tests/web_tests.js, so this check cannot tell anything.")
     print("\n".join(out.splitlines()[-8:])); sys.exit(2)
-print("baseline: unchanged web.html passes every check")
+print("baseline: unchanged main.html passes every check")
 
 caught = missed = not_run = 0
 for name, fixed, bug in MUTANTS:
