@@ -1,12 +1,40 @@
-# Super Mario Bros – Made by Mehrsam
+# Mario Story Game
 
-A 50-level Mario-style platformer written in Python with [pygame](https://www.pygame.org/).
-Run through the levels, stomp or punch the enemies, collect Lucky Block powers, and beat the
-boss at the end of every 10th level to unlock the goal.
+**▶ Play online:** https://genius-progarmmer.github.io/Mario-Story-Game/
 
-## How to run
+A 50-level Mario-style platformer with a story, made by **Mehrsam**. It comes in two versions
+that follow the same rules: a **browser version** (`main.html`, no install needed) and a
+**Python version** built with [pygame](https://www.pygame.org/).
 
-You need Python 3 (the game and its tests were run on Python 3.12 with pygame 2.6.1).
+Run through the levels, stomp or punch the enemies, grab Lucky Block powers, team up with
+Luigi, the Princess and Yoshi, and beat the boss at the end of every chapter.
+
+## Features
+
+- **50 levels in 5 chapters**, with a boss at the end of levels 10, 20, 30, 40 and 50
+- **4 playable heroes**: Mario, Luigi, Princess and Yoshi. Switch between them any time
+- **AI team**: your friends follow you, jump over pipes and gaps, and climb up to you
+- **3 timed powers** from Lucky Blocks: fly, crush and super jump
+- Double jump, dash and punch
+- Checkpoints and automatic saving, with a **Continue** button
+- Story cutscenes between chapters and a final ending
+- **Phone and tablet controls** built into the browser version
+- Fully tested: both versions are played start to finish by test bots
+
+## Play it
+
+### In your browser (easiest)
+
+Open **https://genius-progarmmer.github.io/Mario-Story-Game/**, or open `main.html` from this
+repository in any modern browser. Your progress is saved in the browser (`localStorage`).
+
+On a phone, play in **landscape** (in portrait the game pauses and asks you to rotate).
+The ⛶ button goes full screen. On an iPhone, use *Share > Add to Home Screen* and open the
+game from that icon.
+
+### With Python
+
+You need Python 3 (tested with Python 3.12 and pygame 2.6.1).
 
 ```bash
 # 1. (optional but recommended) create a virtual environment
@@ -21,146 +49,143 @@ python mario_game/main.py
 ```
 
 Your progress is saved in a `saves/` folder, created in the folder you start the game from.
-Start the game from the same folder each time if you want "Continue" to find your save.
-
-There is also `index.html`, a separate version of the game that runs in a browser: just open the
-file in your browser. It follows the same rules as the Python version (3 lives, a full set of lives on
-every level, boss hurt by a stomp or a punch). Keyboard: arrows/`A` `D` to walk, `Space` to jump,
-`Z` to punch, `T` to switch hero, `Esc` to pause. On a phone or tablet the side panels are hidden and
-it shows on-screen controls: a joystick at the bottom left (push left/right to walk, push the same way twice
-quickly to dash), a jump button (▲) at the bottom right with the punch button (👊) above it, small dash (⚡)
-and switch-hero (⇄) buttons next to jump, and a pause button (⏸) that opens RESUME and SAVE & QUIT. Play in
-landscape (in portrait the game pauses and asks you to rotate). The ⛶ button goes full screen; on an iPhone
-use Share > Add to Home Screen and open the game from that icon. Its progress is stored in the browser (`localStorage`).
+Start the game from the same folder each time so **Continue** can find your save.
 
 ## Controls
+
+### Keyboard
 
 | Key | What it does |
 | --- | --- |
 | `←` `→` or `A` `D` | Walk left / right |
-| Double-tap `←` or `→` (or `A` / `D`) | **Dash** in that direction (has a short cooldown) |
-| `Space`, `↑` or `W` | Jump. Press again in the air for a **double jump**. Hold the key for a higher jump |
+| Double-tap `←` `→` (or `A` `D`) | **Dash** (short cooldown) |
+| `Space`, `↑` or `W` | Jump. Press again in the air for a **double jump**. Hold for a higher jump |
 | `Z` | **Punch** the enemy or boss in front of you |
-| `T` | Switch to the next character you have unlocked (Mario > Luigi > Princess > Yoshi > Mario...). The character you leave takes the place of the one you switch to, so nobody is ever shown twice |
-| `Esc` | Pause the game |
+| `T` | Switch to the next hero you have unlocked: Mario → Luigi → Princess → Yoshi → Mario … |
+| `Esc` | Pause |
 
-## Debug mode (developer only)
+- **Menu:** `↑` `↓` (or `W` `S`) to choose, `Enter` or `Space` to select.
+- **Paused:** `Esc` or `Enter` to continue, `Q` to save and go back to the menu.
+- **Story scenes:** `Enter`, `Space` or `Esc` skips a cutscene.
+- In the browser version every command runs **once per key press**: holding a key does not repeat it
+  (no accidental double jump or dash). Walking and flying follow the held keys.
 
-A password-protected mode to jump to **any level 1-50** and look for bugs. It exists only where a private `.env` file sets a password.
+### Phone and tablet (browser version)
 
-1. Copy `.env.example` to `.env` and set `DEBUG_PASSWORD=...` (`.env` is in `.gitignore`: it is never committed).
-2. **Python:** nothing else. **Web:** run `python make_env_js.py` once (and again whenever you change `.env`). It writes
-   `env.js`, which `index.html` loads (also in `.gitignore`).
-3. In the main menu a **DEBUG** button appears. Enter the password, then pick a level: arrow keys (up / down = 10), type a
-   number, or click / tap a level; `Enter` starts it. Boss levels are red.
-4. While playing, **L** (or the **LEAVE LEVEL** button in the web version, or `Q` in the pause menu) goes back to the level
-   picker. Reaching the goal or losing all lives also returns to the picker. `Esc` in the picker leaves debug mode.
-
-A debug level always starts from its beginning with 3 lives, and **debug mode never writes the save file**, so your real
-progress is untouched. A red *DEBUG* tag is always visible while playing.
-
-> **Security:** without a `.env` there is no DEBUG button at all. In the **web** version the password is readable by anyone
-> who can open your page or `env.js` (a browser cannot hide it), so it is a convenience for debugging on your own computer.
-> **Never upload `env.js` to a public website.** Keep `bug.txt` (also in `.gitignore`) for your own bug notes.
-
-In `index.html` every command (jump, double jump, dash, punch, switch hero, pause...) runs **once per key press**:
-holding a key down does not repeat it (no double jump from a held `Space`, no dash from a held arrow, no hero
-switching storm from a held `T`). Walking and flying still follow the held keys.
-
-**In the main menu:** `↑` `↓` (or `W` `S`) to choose, `Enter` or `Space` to select. Without a save only
-**NEW GAME** is offered, so `Enter` starts it. With a save, **CONTINUE** is highlighted first (so a quick `Enter`
-never wipes your save by accident); `↑` / `↓` move to NEW GAME.
-
-**While paused:** `Esc` or `Enter` continues the game, `Q` saves and goes back to the menu.
-
-**In story scenes:** `Enter`, `Space` or `Esc` skips the cutscene; `Enter` or `Space` leaves the ending.
+| Control | What it does |
+| --- | --- |
+| Joystick (bottom left) | Push left / right to walk. Push the same way twice quickly to dash |
+| ▲ (bottom right) | Jump |
+| 👊 | Punch |
+| ⚡ | Dash |
+| ⇄ | Switch hero |
+| ⏸ | Pause (opens RESUME and SAVE & QUIT) |
 
 ## How to play
 
-- Reach the flag at the end of the level. Every level is 4800 pixels wide.
+- Reach the flag at the end of each level. Every level is 4800 pixels wide.
 - Jump on an enemy's head or punch it to defeat it. Touching it from the side costs a life.
-- You start with **3 lives**. After a death you come back at the last checkpoint with a short
-  moment of invincibility. When all lives are gone it is GAME OVER.
-- A **Lucky Block** is an item, not a wall: walk or jump straight into it (from any side). The first touch gives a power
-  for 3 seconds (`fly`, `crush` or `jump`) and the block **disappears**. Nothing is blocked by it (not Mario, not the
-  enemies, not your team). The game logic always runs at 60 steps per real second, even if the screen
-  can only draw 30 frames per second, so a power really lasts 3 seconds and the game does not slow down
-  (only a freeze longer than one second is dropped instead of caught up).
-  `crush` defeats only enemies that are **close**: less than 90 px away horizontally **and** less than 60 px
-  vertically (centre to centre). An enemy far above or below you is never hit. The range is the same when
-  the power starts and for as long as it lasts.
-  `fly`: no gravity. Hold `↑` / `W` / `Space` to rise, `↓` / `S` to sink; let go and you hover. A platform above stops you.
-- **Checkpoints** save your progress automatically (a new level is saved too). The game only says it saved when
-  the save really worked: after writing, the file / browser storage is read back and compared. If it fails you
-  see a clear message (`SAVE FAILED ...`), and **Save & quit** keeps you in the paused game instead of saying `SAVED!`. Starting a **New Game** replaces the old save,
-  so "Continue" always resumes your latest game. A save is only accepted if its level, lives, power and
-  checkpoint position are valid for that level; a damaged save simply makes "Continue" disappear.
-- The boss fight happens in a fixed **fight zone**: the last 900 px of the level (from x = 3900). That zone has no
-  pipes, floating platforms, Lucky Blocks or other enemies, and the boss never leaves it and cannot walk through
-  pipes or blocks, however far away you run. A good stomp never costs a life (in the Python version a stomp also puts
-  you on top of the boss, because a fast fall used to sink Mario into it and the next frame counted as a side touch).
-- The last level of each chapter (10, 20, 30, 40, 50) has a **boss**. Stomp it or punch it (each hit takes
-  1 HP); the goal stays locked until it is defeated. Watch out for its shells. **In both versions you have
-  10 hearts in a boss fight** (shown as `YOUR HEARTS`): every hit by the boss or a shell takes one heart and gives
-  you a second of protection, and only the last heart costs a life. After a lost life you start again with all
-  hearts. (In `index.html` the boss attacks with punches instead of shells. A boss that your last hit defeats can
-  no longer hurt you.)
-- Every 10 levels is a new chapter. Luigi and the Princess join you from level 11 (chapter 2) and Yoshi from level 21 (chapter 3).
-  They are AI followers: they walk after you, jump over gaps, walls and **pipes** (they jump up, wait until they are above
-  the obstacle, move forward, and jump again from the top of a pipe to get down), and jump up to you when you are higher.
+- You get **3 lives on every level**. After a death you restart at the last checkpoint with a
+  short moment of invincibility. When all lives are gone, it is GAME OVER.
+- **Checkpoints** save your progress. A new level is saved too. **New Game** replaces the old save.
 
-## Tests
+### Lucky Blocks and powers
 
-The tests run without a window (pygame's dummy video driver). Pass the path of the source folder:
+A Lucky Block is an item, not a wall: walk or jump straight into it. The first touch gives you a
+power for **3 seconds**, and the block **disappears**.
 
-```bash
-python tests/scenarios.py        mario_game   # jump, dash, pipes, enemies, saves, pause, next level...
-python tests/static_levels.py    mario_game   # all 50 levels: nothing inside walls or floating, sensible platform spacing
-python tests/bot_levels.py       mario_game   # a bot can walk every level to the goal (terrain only)
-python tests/full_playthrough.py mario_game   # a bot plays all 50 levels under the real game rules
-node   tests/web_tests.js        index.html     # browser version: saves, walls, boss, mobile buttons... (needs Node.js)
-node   tests/web_bot.js          index.html     # browser version: a bot plays all 50 levels, then ONE continuous game from a single New Game (WEB_BOT_DEBUG=1 explains each death)
-node   tests/web_browser_test.js  index.html     # real Chromium with a phone emulated: layout, touches, pause, rotate (cd tests && npm install first)
-bash   tests/run_all.sh                         # everything above, both versions, plus the 'put the bug back' checks
-```
+| Power | What it does |
+| --- | --- |
+| **Fly** | No gravity. Hold `↑` / `W` / `Space` to rise, `↓` / `S` to sink, let go to hover |
+| **Crush** | Defeats every enemy that is close to you: less than 90 px away sideways **and** less than 60 px up or down |
+| **Jump** | Much stronger jumps and double jumps |
 
-Every test ends with exit code `0` when all checks passed and a non-zero exit code when something
-failed (the problems are printed first), so they can be used in a script or a CI job.
+### Heroes and chapters
 
-`full_playthrough.py` plays every level on its own and then makes one continuous run: the game is
-started once at level 1 and the bot plays on until the game itself reaches level 50, defeats the
-boss of level 50 and enters the ending, up to the final credits screen. The banners and chapter
-cutscenes in between are played too, and a guard fails the test if the game is ever restarted.
-At every level change it checks the level counter, the save file and the lives (each level starts
-with a full set of lives, see `lives_on_arrival()` in that file).
-It also accepts a level range, for example `python tests/full_playthrough.py mario_game 10 20`;
-the continuous run only happens when the whole range 1 to 50 is tested.
+| Chapter | Levels | Who is with you | Boss |
+| --- | --- | --- | --- |
+| 1 | 1 – 10 | Mario | Level 10 |
+| 2 | 11 – 20 | + Luigi and the Princess | Level 20 |
+| 3 | 21 – 30 | + Yoshi | Level 30 |
+| 4 | 31 – 40 | the whole team | Level 40 |
+| 5 | 41 – 50 | the whole team | Level 50, then the ending |
 
-`web_bot.js` does the same for the browser version: part 1 plays every level on its own, part 2 is **one
-continuous game**: a single **New Game** started from the menu with `Enter`, then levels 1 to 50 without any restart,
-all six story scenes in order, the final cutscene and the menu after the ending. At every level change it checks the
-level counter, the lives (3 at the start of each level), the save file (and the checkpoint autosave); it fails
-if the game is started more than once, a level is skipped, all lives are lost, or the ending is not reached.
+Your friends are AI followers. They walk after you, jump over gaps, walls and **pipes**, and jump
+up to you when you are on a higher platform.
 
-The two `*_mutation_check.py` scripts put each fixed bug back into a copy of the game and check that the tests notice.
-A bug only counts as **caught** when the test really ran to its end and a check really failed. A test that crashed, timed
-out or printed no summary is reported as **NOT RUN** and makes the check fail (`tests/mutation_common.py`, which tests
-itself first). Both scripts also first require the unchanged game to pass completely.
+### Boss fights
+
+- The boss fight happens in a **fight zone** at the very end of the level. The zone has no pipes,
+  platforms, Lucky Blocks or other enemies. The boss never leaves it and cannot walk through anything.
+- Stomp its head or punch it. Every hit takes 1 HP, and the goal stays locked until the boss is defeated.
+- You have **10 hearts** in a boss fight (the `YOUR HEARTS` row). Every hit by the boss or its
+  shells takes one heart and gives you a second of protection. Only the **last heart costs a life**.
+  After losing a life you start again with all your hearts.
+- A good stomp never costs you a heart.
+
+### Saving
+
+The game only says it saved when the save really worked (the file is read back and checked). If saving
+fails you see a clear `SAVE FAILED` message, and **Save & quit** keeps you in the game. A damaged
+save file simply makes **Continue** disappear.
 
 ## Project layout
 
+```text
+main.html            the browser version (one file: game, graphics and sound code)
+mario_game/          the Python version
+  main.py            entry point
+  game.py            the Game class: states, input, game logic and all screens
+  player.py          Mario: movement, jumping, dashing, punching, flying
+  enemies.py         the Mushroom enemy and the Turtle boss
+  companions.py      Luigi, Princess and Yoshi (the AI team)
+  level.py           level generation
+  world_objects.py   pipes, Lucky Blocks, checkpoints
+  save_system.py     saving and loading progress
+  settings.py        all game constants (Config) and colors
+  sprites.py         character drawings
+  camera.py          camera and screen shake
+  effects.py         particles and visual effects
+  utils.py           drawing helpers and the shared collision code
+  debug_mode.py      developer debug mode (see below)
+tests/               automatic tests for both versions
 ```
-mario_game/
-  main.py          entry point
-  game.py          the Game class: states, input, game logic and all screens
-  player.py        Mario: movement, jumping, dashing, punching
-  enemies.py       the Mushroom enemy and the Turtle boss
-  companions.py    Luigi, Princess and Yoshi
-  level.py         level generation
-  world_objects.py pipes, Lucky Blocks, checkpoints
-  save_system.py   saving and loading progress
-  settings.py      all game constants (Config) and colors
-  utils.py         drawing helpers and the shared collision code
-tests/             the tests described above
-index.html           browser version
+
+## Tests
+
+The tests run without a window. Pass the path of the source folder or the HTML file:
+
+```bash
+python tests/scenarios.py        mario_game   # jump, dash, pipes, enemies, saves, bosses, team AI ...
+python tests/static_levels.py    mario_game   # all 50 levels: nothing inside walls or floating
+python tests/bot_levels.py       mario_game   # a bot can walk every level to the goal
+python tests/full_playthrough.py mario_game   # a bot plays all 50 levels, then one continuous game to the ending
+node   tests/web_tests.js        main.html    # browser version: logic, saves, boss, controls (needs Node.js)
+node   tests/web_bot.js          main.html    # browser version: a bot plays all 50 levels, then one continuous game
+node   tests/web_browser_test.js main.html    # real Chromium with a phone emulated (run `cd tests && npm install` first)
+bash   tests/run_all.sh                       # everything, plus the "put the bug back" checks
 ```
+
+Every test exits with code `0` when all checks pass and non-zero when something fails, so they work in
+scripts and CI.
+
+The two `*_mutation_check.py` scripts put each fixed bug back into a copy of the game and check that the
+tests notice. A bug only counts as **caught** when the test really ran to its end and a check really
+failed. A test that crashed or never ran is reported as **NOT RUN** and makes the check fail.
+
+## Developer debug mode
+
+A password-protected mode to jump to **any level 1–50** and hunt for bugs. It only exists where a
+private `.env` file sets a password. Nothing is saved while it is on, so real progress is never touched.
+
+1. Copy `.env.example` to `.env` and set `DEBUG_PASSWORD=your_password` (`.env` is git-ignored).
+2. Python: nothing else to do. Browser: run `python make_env_js.py` to create the git-ignored `env.js`.
+3. Press the **DEBUG** button in the main menu, enter the password, and pick a level.
+4. In a level, press `L` (or `Q` in the pause menu) to go back to the level picker.
+
+> The online version has no `.env` and no `env.js`, so it has no DEBUG button. In the browser version a
+> password can always be read by whoever can open the page, so **never upload `env.js` to a public site.**
+
+## Credits
+
+Made by **Mehrsam**.
