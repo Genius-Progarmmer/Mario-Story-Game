@@ -8,85 +8,30 @@ Your goal is to make it through five chapters, help Mario and his friends, colle
 
 ## Features
 
-- **50 levels** across 5 chapters, with a boss at the end of each chapter
-- **4 playable characters:** Mario, Luigi, Princess and Yoshi
-- AI companions that follow you and help you through the levels
-- Lucky Block powers: Fly, Crush and Super Jump
-- Double jump, dash, punch and checkpoints
-- Story scenes between chapters and an ending
-- Keyboard controls on desktop and touch controls on phones and tablets
-- Progress saving, so you can continue later
+- **50 levels in 5 chapters**, with a boss at the end of levels 10, 20, 30, 40 and 50
+- **4 playable heroes**: Mario, Luigi, Princess and Yoshi. Switch between them any time
+- **AI team**: your friends follow you, jump over pipes and gaps, and climb up to you
+- **3 timed powers** from Lucky Blocks: fly, crush and super jump
+- Double jump, dash and punch
+- Checkpoints and automatic saving, with a **Continue** button
+- Story cutscenes between chapters and a final ending
+- **Phone and tablet controls** built into the browser version
+- Fully tested: both versions are played start to finish by test bots
 
-## Screenshots and Gameplay
+## Play it
 
-### Web
-### Normal Level
-![normal level](gameplay\normal_level_web.gif)
-### Boss Fight
-![normal level](gameplay\boss_fight_web.gif)
+### In your browser (easiest)
 
-### Python
-### Normal Level
-![normal level](gameplay\normal_level_python.gif)
-### Boss Fight
-![normal level](gameplay\boss_fight_python.gif)
+Open **https://genius-progarmmer.github.io/Mario-Story-Game/**, or open `main.html` from this
+repository in any modern browser. Your progress is saved in the browser (`localStorage`).
 
+On a phone, play in **landscape** (in portrait the game pauses and asks you to rotate).
+The ⛶ button goes full screen. On an iPhone, use *Share > Add to Home Screen* and open the
+game from that icon.
 
+### With Python
 
-## Play in Your Browser
-
-No installation is needed. Just open:
-
-**https://genius-progarmmer.github.io/Mario-Story-Game/**
-
-The game works in modern desktop and mobile browsers. On a phone or tablet, turn your device to **landscape** to play. Your browser stores your progress on that device.
-
-## Run the Python Version
-
-The Python version is a separate desktop game. Follow these steps even if you have never used Python before.
-
-### 1. Download the Project
-
-1. Open the [project page on GitHub](https://github.com/Genius-Progarmmer/Mario-Story-Game).
-2. Click the green **Code** button.
-3. Choose **Download ZIP**.
-4. When it finishes downloading, extract the ZIP file.
-5. Open the extracted **Mario-Story-Game** folder.
-
-### 2. Install Python
-
-Python is the program that runs the desktop version of this game.
-
-1. Go to [python.org/downloads](https://www.python.org/downloads/).
-2. Download Python 3 for your operating system.
-3. Open the downloaded installer and follow the installation steps.
-4. On Windows, select **Add Python to PATH** before clicking **Install Now**.
-5. After installation, open a terminal (or Command Prompt on Windows) and type `python --version` or `python3 --version`. If a version number appears, Python is installed.
-
-### 3. Install the Game Library and Start the Game
-
-Choose the instructions for your operating system.
-
-#### Windows
-
-1. Open the extracted **Mario-Story-Game** folder in File Explorer.
-2. Click the folder's address bar, type `cmd`, and press Enter.
-3. Run these commands one at a time:
-
-```bat
-py -3 -m venv .venv
-.venv\Scripts\activate
-python -m pip install -r requirements.txt
-python mario_game\main.py
-```
-
-If the `py` command is not found, try using `python` instead of `py -3` in the first command.
-
-#### macOS
-
-1. Open the extracted **Mario-Story-Game** folder.
-2. Open Terminal. Type `cd ` (with a space after it), drag the project folder into Terminal, and press Enter.
-3. Run these commands one at a time:
+You need Python 3 (tested with Python 3.12 and pygame 2.6.1).
 
 ```bash
 python3 -m venv .venv
@@ -166,51 +111,35 @@ bash tests/run_all.sh
 To skip the longer full-playthrough tests:
 
 ```bash
-bash tests/run_all.sh quick
+python tests/scenarios.py        mario_game   # jump, dash, pipes, enemies, saves, bosses, team AI ...
+python tests/static_levels.py    mario_game   # all 50 levels: nothing inside walls or floating
+python tests/bot_levels.py       mario_game   # a bot can walk every level to the goal
+python tests/full_playthrough.py mario_game   # a bot plays all 50 levels, then one continuous game to the ending
+node   tests/web_tests.js        main.html    # browser version: logic, saves, boss, controls (needs Node.js)
+node   tests/web_bot.js          main.html    # browser version: a bot plays all 50 levels, then one continuous game
+node   tests/web_browser_test.js main.html    # real Chromium with a phone emulated (run `cd tests && npm install` first)
+bash   tests/run_all.sh                       # everything, plus the "put the bug back" checks
 ```
 
-### What Each Test Checks
+Every test exits with code `0` when all checks pass and non-zero when something fails, so they work in
+scripts and CI.
 
-| Test | What it checks |
-| --- | --- |
-| `scenarios.py` | Python gameplay situations, including movement, enemies, bosses and saving |
-| `static_levels.py` | The layout and placement of objects across all 50 levels and checkpoints |
-| `bot_levels.py` | Whether an automated player can cross the terrain in every level |
-| `full_playthrough.py` | A continuous automated playthrough from the beginning to the ending |
-| `web_tests.js` | Browser game logic and related features without opening a visible browser |
-| `web_bot.js` | Automated browser-version playthroughs of the levels |
-| `web_browser_test.js` | The game in a real Chromium browser with a phone-sized screen |
-| `py_mutation_check.py` and `web_mutation_check.py` | Whether selected tests detect known, deliberately reintroduced bugs |
+The two `*_mutation_check.py` scripts put each fixed bug back into a copy of the game and check that the
+tests notice. A bug only counts as **caught** when the test really ran to its end and a check really
+failed. A test that crashed or never ran is reported as **NOT RUN** and makes the check fail.
 
-The full test runner also reports whether each test passed, failed or was not run. A test that was not run should not be counted as a pass.
+## Developer debug mode
 
-## Project Structure
+A password-protected mode to jump to **any level 1–50** and hunt for bugs. It only exists where a
+private `.env` file sets a password. Nothing is saved while it is on, so real progress is never touched.
 
-```text
-index.html          Browser version of the game
-mario_game/         Python desktop version
-  main.py           Starts the Python game
-  game.py           Main game logic and screens
-  player.py         Player movement and actions
-  enemies.py        Enemies and bosses
-  companions.py     AI companions
-  level.py          Level generation
-  world_objects.py  Pipes, Lucky Blocks and checkpoints
-  save_system.py    Saving and loading progress
-  settings.py       Game settings
-  sprites.py        Character drawings
-  camera.py         Camera movement
-  effects.py        Visual effects
-  utils.py          Shared helper functions
-  debug_mode.py     Developer debug mode
-tests/              Automated tests for both versions
-requirements.txt    Python library requirements
-gameplay/           gifs and screenshots of the game
-```
+1. Copy `.env.example` to `.env` and set `DEBUG_PASSWORD=your_password` (`.env` is git-ignored).
+2. Python: nothing else to do. Browser: run `python make_env_js.py` to create the git-ignored `env.js`.
+3. Press the **DEBUG** button in the main menu, enter the password, and pick a level.
+4. In a level, press `L` (or `Q` in the pause menu) to go back to the level picker.
 
-## Developer Debug Mode
-
-The project has an optional password-protected debug mode for testing individual levels. It is disabled unless you create a local `.env` file using `.env.example`. Do not publish a browser `env.js` file: a password included in a public web page can be viewed by visitors.
+> The online version has no `.env` and no `env.js`, so it has no DEBUG button. In the browser version a
+> password can always be read by whoever can open the page, so **never upload `env.js` to a public site.**
 
 ## Credits
 
